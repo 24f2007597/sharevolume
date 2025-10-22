@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEC Share Data Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main id="app-container">
+        <div class="card">
+            <header class="card-header">
+                <h1 id="share-entity-name">Loading Company Data...</h1>
+                <p>Common Stock Shares Outstanding (Post-2020, from 10-K filings)</p>
+            </header>
+            <div id="data-display" class="card-content hidden">
+                <div class="data-point max-data">
+                    <h2>Highest</h2>
+                    <p class="value" id="share-max-value">N/A</p>
+                    <p class="label">in Fiscal Year <span id="share-max-fy">N/A</span></p>
+                </div>
+                <div class="data-point min-data">
+                    <h2>Lowest</h2>
+                    <p class="value" id="share-min-value">N/A</p>
+                    <p class="label">in Fiscal Year <span id="share-min-fy">N/A</span></p>
+                </div>
+            </div>
+            <div id="loading-state" class="card-content">
+                <div class="spinner"></div>
+                <p>Fetching data from SEC EDGAR...</p>
+            </div>
+            <div id="error-state" class="card-content hidden">
+                <p class="error-message">Could not fetch or process data for the specified CIK.</p>
+            </div>
+        </div>
+        <footer>
+            <p>Data sourced from <a href="https://www.sec.gov/edgar/sec-api-documentation" target="_blank" rel="noopener noreferrer">SEC EDGAR API</a>.</p>
+            <p>Enter a 10-digit CIK in the URL (e.g., <code>?CIK=0000320193</code> for Apple) to view other companies.</p>
+        </footer>
+    </main>
+</body>
+</html>
